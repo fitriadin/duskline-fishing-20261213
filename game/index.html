@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duskline — one evening on the pier</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="scene" width="1280" height="720" aria-label="Duskline fishing game scene"></canvas>
+
+<header id="hud-top" class="glass">
+  <div class="brand">
+    <div class="brand-name">DUSKLINE</div>
+    <div class="brand-sub">one evening on the pier</div>
+  </div>
+  <div class="hud-stat"><span class="hud-label">Day</span><span id="hud-day">1</span></div>
+  <div class="hud-stat"><span class="hud-label">Time</span><span id="hud-clock">17:00</span></div>
+  <div class="hud-stat"><span class="hud-label">Coins</span><span id="hud-coins">40</span></div>
+  <div class="hud-target">
+    <div class="hud-label">Harbor Festival target <span id="hud-target-num">500</span>c</div>
+    <div class="target-bar"><div id="target-fill"></div></div>
+    <div class="hud-label" id="hud-worth">worth 40c</div>
+  </div>
+  <nav id="hud-buttons">
+    <button id="btn-ledger" type="button">Ledger <kbd>L</kbd></button>
+    <button id="btn-shop" type="button">Shop <kbd>B</kbd></button>
+    <button id="btn-home" type="button">Head home</button>
+    <button id="btn-sound" type="button" aria-label="Toggle sound">Sound on</button>
+  </nav>
+</header>
+
+<aside id="creel" class="glass" aria-label="Today's creel">
+  <div class="creel-head"><span>Today's creel</span><span id="creel-count">0 fish</span></div>
+  <ul id="creel-list"></ul>
+  <div class="creel-foot"><span>Creel value</span><strong id="creel-value">0c</strong></div>
+  <div class="creel-gear" id="creel-gear"></div>
+</aside>
+
+<div id="prompt" class="glass" role="status"></div>
+
+<footer id="hud-bottom" class="glass">
+  <div id="bait-bar" role="group" aria-label="Bait"></div>
+  <div id="controls-hint">
+    Aim with mouse or <kbd>&larr;</kbd><kbd>&rarr;</kbd> &middot; hold <kbd>Space</kbd>/mouse to charge, release to cast &middot;
+    click on the <b>!</b> to hook &middot; hold to reel, ease off in a surge
+  </div>
+  <div id="zone-legend">
+    <span class="zone-chip shallow">1 Reed Shallows</span>
+    <span class="zone-chip posts">2 Old Posts</span>
+    <span class="zone-chip deep">3 Deep Channel</span>
+  </div>
+</footer>
+
+<div id="overlay" hidden>
+  <section id="panel" class="glass-strong" role="dialog" aria-modal="true"></section>
+</div>
+
+<p id="sr-status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

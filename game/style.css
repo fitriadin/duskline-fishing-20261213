@@ -1,0 +1,169 @@
+/* Duskline interface: glass panels over the painted pier scene. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #10182e; }
+body {
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  color: #f4ecd9;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#scene {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  display: block; touch-action: none; cursor: crosshair;
+}
+.glass {
+  background: linear-gradient(160deg, rgba(16, 24, 46, 0.82), rgba(16, 24, 46, 0.62));
+  border: 1px solid rgba(244, 236, 217, 0.22);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(4, 8, 20, 0.45);
+  backdrop-filter: blur(6px);
+}
+.glass-strong {
+  background: linear-gradient(165deg, rgba(20, 28, 52, 0.96), rgba(28, 24, 48, 0.96));
+  border: 1px solid rgba(244, 201, 120, 0.45);
+  border-radius: 20px;
+  box-shadow: 0 24px 70px rgba(2, 4, 12, 0.7);
+}
+kbd {
+  font: 600 11px/1 "Avenir Next", system-ui, sans-serif;
+  background: rgba(244, 236, 217, 0.16);
+  border: 1px solid rgba(244, 236, 217, 0.35);
+  border-bottom-width: 2px; border-radius: 4px; padding: 1px 5px;
+}
+button {
+  font: inherit; color: #f4ecd9; cursor: pointer;
+  background: rgba(244, 236, 217, 0.1);
+  border: 1px solid rgba(244, 236, 217, 0.3);
+  border-radius: 9px; padding: 6px 12px;
+}
+button:hover:not(:disabled) { background: rgba(244, 201, 120, 0.25); }
+button:disabled { opacity: 0.45; cursor: default; }
+button.primary {
+  background: linear-gradient(180deg, #f2b04e, #dd8434);
+  border-color: #ffd9a0; color: #2a1a08; font-weight: 700;
+}
+
+/* ---- top bar ---- */
+#hud-top {
+  position: fixed; top: 12px; left: 12px; right: 12px; z-index: 5;
+  display: flex; align-items: center; gap: 22px; padding: 9px 18px;
+}
+.brand-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px; letter-spacing: 5px; color: #ffd9a0; line-height: 1;
+}
+.brand-sub { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.75; }
+.hud-stat { display: flex; flex-direction: column; font-size: 20px; font-weight: 700; }
+.hud-label { font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; opacity: 0.75; font-weight: 600; }
+.hud-target { flex: 1; min-width: 170px; }
+.target-bar {
+  height: 10px; margin: 4px 0 3px; border-radius: 6px; overflow: hidden;
+  background: rgba(244, 236, 217, 0.15); border: 1px solid rgba(244, 236, 217, 0.25);
+}
+#target-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, #57c8a9, #f2b04e);
+  transition: width 0.5s ease;
+}
+#hud-buttons { display: flex; gap: 8px; }
+
+/* ---- creel rail ---- */
+#creel {
+  position: fixed; top: 96px; right: 12px; z-index: 5; width: 254px; padding: 12px 14px;
+}
+.creel-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-family: Georgia, serif; font-size: 16px; color: #ffd9a0;
+  border-bottom: 1px solid rgba(244, 236, 217, 0.25); padding-bottom: 7px;
+}
+.creel-head span:last-child { font-family: inherit; font-size: 12px; opacity: 0.8; }
+#creel-list { list-style: none; margin: 8px 0; padding: 0; min-height: 30px; }
+#creel-list li {
+  display: flex; align-items: center; gap: 8px; padding: 3px 0; font-size: 13.5px;
+}
+#creel-list .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; border: 1px solid rgba(0,0,0,0.35); }
+#creel-list .fish-name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#creel-list .fish-meta { opacity: 0.85; font-variant-numeric: tabular-nums; }
+#creel-list .empty { opacity: 0.65; font-style: italic; font-size: 13px; }
+.creel-foot {
+  display: flex; justify-content: space-between; font-size: 14px;
+  border-top: 1px solid rgba(244, 236, 217, 0.25); padding-top: 8px;
+}
+.creel-foot strong { color: #ffd9a0; }
+.creel-gear { margin-top: 8px; font-size: 12px; line-height: 1.55; opacity: 0.85; }
+
+/* ---- prompt + bottom bar ---- */
+#prompt {
+  position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%); z-index: 5;
+  padding: 10px 22px; font-size: 19px; font-weight: 650; text-align: center;
+  border-radius: 999px; white-space: nowrap;
+}
+#prompt.alert { background: linear-gradient(180deg, #b8402e, #8e2c1e); border-color: #ffb59d; }
+#hud-bottom {
+  position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 5;
+  display: flex; align-items: center; gap: 20px; padding: 9px 16px; font-size: 13px;
+}
+#bait-bar { display: flex; gap: 8px; }
+.bait-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 5px 12px; }
+.bait-btn small { opacity: 0.75; font-size: 11px; }
+.bait-btn.active { background: rgba(242, 176, 78, 0.35); border-color: #f2b04e; }
+#controls-hint { flex: 1; text-align: center; opacity: 0.88; line-height: 1.5; }
+#zone-legend { display: flex; gap: 6px; }
+.zone-chip {
+  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 650;
+  border: 1px solid rgba(244, 236, 217, 0.3);
+}
+.zone-chip.shallow { background: rgba(87, 200, 169, 0.28); }
+.zone-chip.posts { background: rgba(90, 140, 220, 0.3); }
+.zone-chip.deep { background: rgba(70, 60, 160, 0.45); }
+
+/* ---- overlay panels: title, catch card, ledger, shop, day end ---- */
+#overlay {
+  position: fixed; inset: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(6, 10, 24, 0.42);
+}
+#overlay[hidden] { display: none; }
+#panel { width: min(680px, 92vw); max-height: 86vh; overflow: auto; padding: 30px 38px; text-align: center; }
+#panel h1 {
+  font-family: Georgia, serif; font-weight: 500; letter-spacing: 8px;
+  font-size: 52px; margin: 0 0 4px; color: #ffd9a0;
+}
+#panel h2 { font-family: Georgia, serif; font-weight: 500; font-size: 30px; margin: 0 0 6px; color: #ffd9a0; }
+#panel .tagline { letter-spacing: 3px; text-transform: uppercase; font-size: 12px; opacity: 0.8; margin-bottom: 16px; }
+#panel p { line-height: 1.6; font-size: 15.5px; }
+#panel .howto {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 18px 0; text-align: left;
+}
+#panel .howto div {
+  background: rgba(244, 236, 217, 0.07); border: 1px solid rgba(244, 236, 217, 0.16);
+  border-radius: 12px; padding: 12px 14px; font-size: 13.5px; line-height: 1.55;
+}
+#panel .howto b { display: block; color: #ffd9a0; margin-bottom: 4px; font-size: 14px; }
+#panel .big-btn { font-size: 19px; padding: 12px 34px; border-radius: 999px; margin-top: 8px; }
+#panel table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 14px 0; }
+#panel th, #panel td { padding: 6px 8px; text-align: left; border-bottom: 1px solid rgba(244,236,217,0.14); }
+#panel th { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.75; }
+#panel td.num, #panel th.num { text-align: right; font-variant-numeric: tabular-nums; }
+#panel .total-row td { font-weight: 700; color: #ffd9a0; border-top: 2px solid rgba(244,201,120,0.5); }
+#panel .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; text-align: left; }
+#panel .shop-item {
+  background: rgba(244, 236, 217, 0.07); border: 1px solid rgba(244, 236, 217, 0.16);
+  border-radius: 12px; padding: 13px 15px;
+}
+#panel .shop-item b { color: #ffd9a0; font-size: 15.5px; }
+#panel .shop-item p { font-size: 13px; margin: 5px 0 10px; opacity: 0.88; }
+#panel .catch-weight { font-size: 21px; font-weight: 700; }
+#panel .catch-value { color: #ffd9a0; font-size: 17px; font-weight: 700; }
+#panel .rarity { letter-spacing: 3px; text-transform: uppercase; font-size: 12px; margin-bottom: 2px; }
+#panel .panel-actions { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+#panel canvas.fish-portrait { display: block; margin: 6px auto 2px; }
+#sr-status {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+@media (max-width: 900px) {
+  #creel { display: none; }
+  #controls-hint { display: none; }
+  .brand-sub { display: none; }
+}
